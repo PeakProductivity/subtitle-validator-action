@@ -1,0 +1,70 @@
+name: 'Subtitle QA Validator (SRT / VTT / SBV / ASS)'
+description: 'Validate SRT, WebVTT, SBV, and ASS/SSA subtitles offline against Netflix, BBC, YouTube, or custom broadcast QC rules.'
+author: 'PeakProductivity'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  paths:
+    description: 'Newline- or comma-separated files, directories, or glob patterns to scan (defaults to scanning the workspace for .srt, .vtt, .sbv, .ass, .ssa).'
+    required: false
+    default: '.'
+  profile:
+    description: 'Validation profile: netflix_en, netflix_non_en, bbc, bbc-online, or youtube.'
+    required: false
+    default: 'netflix_en'
+  fail-on:
+    description: 'Failure threshold: error (fail on errors only), warning (fail on errors or warnings), or none (report only).'
+    required: false
+    default: 'error'
+  max-cps:
+    description: 'Optional positive numeric override for maximum characters per second (CPS).'
+    required: false
+    default: ''
+  max-cpl:
+    description: 'Optional positive integer override for maximum characters per line (CPL).'
+    required: false
+    default: ''
+  max-lines:
+    description: 'Optional positive integer override for maximum lines per cue.'
+    required: false
+    default: ''
+  min-duration-ms:
+    description: 'Optional non-negative numeric override for minimum cue duration in milliseconds (0 disables minimum duration warning).'
+    required: false
+    default: ''
+  max-duration-ms:
+    description: 'Optional positive numeric override for maximum cue duration in milliseconds.'
+    required: false
+    default: ''
+  min-gap-ms:
+    description: 'Optional non-negative numeric override for minimum gap between cues in milliseconds (0 allows back-to-back cues while still catching overlaps).'
+    required: false
+    default: ''
+  annotate:
+    description: 'Emit GitHub Actions ::error and ::warning file annotations (true/false).'
+    required: false
+    default: 'true'
+  summary:
+    description: 'Write a Markdown QC summary table to GITHUB_STEP_SUMMARY (true/false).'
+    required: false
+    default: 'true'
+  json-report:
+    description: 'Optional workspace-relative file path to write a JSON QC report.'
+    required: false
+    default: ''
+
+outputs:
+  passed:
+    description: 'true if all checked files passed the configured fail-on threshold, false otherwise.'
+  files-checked:
+    description: 'Number of subtitle files validated.'
+  errors:
+    description: 'Total error count across all validated files.'
+  warnings:
+    description: 'Total warning count across all validated files.'
+
+runs:
+  using: 'node24'
+  main: 'dist/main.mjs'

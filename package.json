@@ -1,0 +1,18 @@
+{
+  "name": "subtitle-validator-action",
+  "version": "1.0.0",
+  "description": "Offline GitHub Action to validate SRT, WebVTT, SBV, and ASS/SSA subtitles against Netflix, BBC, YouTube, and custom broadcast QC rules.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/action.test.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PeakProductivity/subtitle-validator-action.git"
+  }
+}
